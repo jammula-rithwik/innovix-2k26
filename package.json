@@ -1,0 +1,57 @@
+{
+  "name": "innovix-2k26",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Event website for INNOVIX 2K26, a one-day technical fest",
+  "author": "Jammula Rithwik",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jammula-rithwik/innovix-2k26.git"
+  },
+  "homepage": "https://jammula-rithwik.github.io/innovix-2k26/",
+  "bugs": {
+    "url": "https://github.com/jammula-rithwik/innovix-2k26/issues"
+  },
+  "keywords": [
+    "innovix",
+    "tech-fest",
+    "event-website",
+    "nextjs",
+    "github-pages",
+    "tailwindcss"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "next build",
+    "postbuild": "node scripts/fix-next-export-paths.mjs",
+    "dev": "next dev",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+  },
+  "dependencies": {
+    "@opennextjs/cloudflare": "^1.21.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "wrangler": "^4.173.1"
+  }
+}
